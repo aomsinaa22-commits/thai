@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือท่องเที่ยวประเทศไทยอัจฉริยะ 2026</title>
+    <!-- นำเข้า Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- นำเข้า Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f4f6f9; color: #333; }
+        .hero-banner { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&q=80&w=1200') no-repeat center center; background-size: cover; color: white; padding: 100px 0; text-align: center; }
+        .region-header { background: linear-gradient(135deg, #0d6efd, #0043a8); color: white; padding: 15px 25px; margin-top: 45px; margin-bottom: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .province-card { cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; margin-bottom: 30px; border: none; border-radius: 12px; overflow: hidden; }
+        .province-card:hover { transform: translateY(-8px); box-shadow: 0 12px 20px rgba(0,0,0,0.15); }
+        .card-img-top { height: 220px; object-fit: cover; }
+        .attraction-badge { background-color: #e9ecef; color: #495057; margin-right: 6px; margin-bottom: 6px; display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .modal-header { background-color: #0d6efd; color: white; }
+        .section-popup-title { color: #0d6efd; border-left: 4px solid #0d6efd; padding-left: 10px; margin-top: 20px; margin-bottom: 15px; font-weight: bold; }
+        .travel-info-block { background-color: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #198754; }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ (Hero Banner) -->
+    <div class="hero-banner">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Amazing Thailand เที่ยวเมืองไทย</h1>
+            <p class="lead text-light">รวมพิกัดห้ามพลาด! คลิกที่จังหวัดเพื่อดูประวัติความเป็นมาและวิธีการเดินทางอย่างละเอียด</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+
+        <!-- ==================== 1. ภาคเหนือ ==================== -->
+        <h2 class="region-header">🏔️ 1. ภาคเหนือ</h2>
+        <div class="row">
+            <!-- จังหวัดเชียงใหม่ -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm province-card" onclick="showProvinceDetails('chiangmai')">
+                    <img src="https://images.unsplash.com/photo-1528181304800-2f140819ad50?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="เชียงใหม่">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold text-primary">เชียงใหม่</h4>
+                        <p class="card-text text-muted">ดินแดนแห่งวัฒนธรรมล้านนาอันเก่าแก่ โอบล้อมด้วยธรรมชาติ ขุนเขา และคาเฟ่สไตล์มินิมอลยอดฮิต</p>
+                        <div class="mt-3">
+                            <span class="attraction-badge">📍 วัดพระธาตุดอยสุเทพ</span>
+                            <span class="attraction-badge">📍 ดอยอินทนนท์</span>
+                            <span class="attraction-badge">📍 กิ่วแม่ปาน</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- จังหวัดแม่ฮ่องสอน -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm province-card" onclick="showProvinceDetails('maehongson')">
+                    <img src="https://images.unsplash.com/photo-1583161044456-e9101c7a5231?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="แม่ฮ่องสอน">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold text-primary">แม่ฮ่องสอน</h4>
+                        <p class="card-text text-muted">เมืองสามหมอกที่หลบซ่อนท่ามกลางหุบเขา สัมผัสวิถีชีวิตชาวไทยใหญ่และอากาศเย็นสบายตลอดปี</p>
+                        <div class="mt-3">
+                            <span class="attraction-badge">📍 บ้านรักไทย</span>
+                            <span class="attraction-badge">📍 ปาย</span>
+                            <span class="attraction-badge">📍 ทุ่งดอกบัวตองดอยแม่อูคอ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 2. ภาคกลาง ==================== -->
+        <h2 class="region-header">🕌 2. ภาคกลาง</h2>
+        <div class="row">
+            <!-- กรุงเทพมหานคร -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm province-card" onclick="showProvinceDetails('bangkok')">
+                    <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="กรุงเทพฯ">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold text-primary">กรุงเทพมหานคร</h4>
+                        <p class="card-text text-muted">มหานครศิวิไลซ์ ศูนย์รวมสถาปัตยกรรมไทยอันวิจิตร แหล่งช้อปปิ้งระดับโลก และสตรีทฟู้ดเลิศรส</p>
+                        <div class="mt-3">
+                            <span class="attraction-badge">📍 วัดพระศรีรัตนศาสดาราม</span>
+                            <span class="attraction-badge">📍 วัดอรุณราชวราราม</span>
+                            <span class="attraction-badge">📍 ตลาดนัดจตุจักร</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- จังหวัดพระนครศรีอยุธยา -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm province-card" onclick="showProvinceDetails('ayutthaya')">
+                    <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="อยุธยา">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold text-primary">พระนครศรีอยุธยา</h4>
+                        <p class="card-text text-muted">ย้อนเวลาสู่อดีตราชธานีอันรุ่งเรือง ชมโบราณสถานและซากปรักหักพังอันทรงคุณค่าที่ขึ้นทะเบียนมรดกโลก</p>
+                        <div class="mt-3">
+                            <span class="attraction-badge">📍 วัดมหาธาตุ</span>
+                            <span class="attraction-badge">📍 วัดไชยวัฒนาราม</span>
+                            <span class="attraction-badge">📍 ตลาดน้ำอโยธยา</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. ภาคใต้ ==================== -->
+        <h2 class="region-header">🏖️ 3. ภาคใต้</h2>
+        <div class="row">
+            <!-- จังหวัดภูเก็ต -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm province-card" onclick="showProvinceDetails('phuket')">
+                    <img src="https://images.unsplash.com/photo-1589394815804-964ed9be2eb3?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="ภูเก็ต">
+                    <div class="card-body">
+                        <h4 class="card-title fw-bold text-primary">ภูเก็ต</h4>
+                        <p class="card-text text-muted">ไข่มุกแห่งอันดามัน สวรรค์ของเกาะและหาดทรายขาว พร้อมเสน่ห์ตึกโบราณสไตล์ชิโนโปรตุกีส</p>
+                        <div class="mt-3">
+                            <span class="attraction-badge">📍 แหลมพรหมเทพ</span>
+                            <span class="attraction-badge">📍 เมืองเก่าภูเก็ต</span>
+                            <span class="attraction-badge">📍 หาดป่าตอง</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- โครงสร้างหน้าต่างป๊อปอัพอัจฉริยะ (Dynamic Bootstrap Modal) -->
+    <div class="modal fade" id="provinceModal" tabindex="-1" aria-labelledby="provinceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modalTitle">ชื่อจังหวัด</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- รูปภาพในป๊อปอัพ -->
+                    <img id="modalImg" src="" class="img-fluid rounded mb-3 w-100" style="max-height: 380px; object-fit: cover;" alt="ภาพประจำจังหวัด">
+                    
+                    <!-- ส่วนประวัติความเป็นมา -->
+                    <h5 class="section-popup-title">📜 ประวัติความเป็นมา</h5>
+                    <p id="modalHistory" class="text-secondary px-2" style="line-height: 1.8; text-indent: 30px;"></p>
+                    
+                    <!-- ส่วนการเดินทาง -->
+                    <h5 class="section-popup-title">🚗 วิธีการเดินทาง</h5>
+                    <div id="modalTravel" class="travel-info-block text-secondary" style="line-height: 1.8;"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0">© 2026 คู่มือข้อมูลท่องเที่ยวประเทศไทยแบบป๊อปอัพอัจฉริยะ</p>
+    </footer>
+
+    <!-- นำเข้า Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ฐานข้อมูลจังหวัด (สามารถเพิ่มจังหวัดอื่นตามโครงสร้างนี้ได้เรื่อยๆ จนครบ 77 จังหวัด)
+        const centralProvinceDatabase = {
+            chiangmai: {
+                title: "จังหวัดเชียงใหม่",
+                img: "https://images.unsplash.com/photo-1528181304800-2f140819ad50?auto=format&fit=crop&q=80&w=800",
+                history: "เชียงใหม่ เดิมมีนามว่า 'นพบุรีศรีนครพิงค์เชียงใหม่' สถาปนาขึ้นในปี พ.ศ. 1839 โดยพญามังราย (พ่อขุนเม็งรายมหาราช) ทรงรวบรวมราชธานีในแถบนี้และสร้างเมืองขึ้นใหม่เพื่อเป็นศูนย์กลางของอาณาจักรล้านนาอันรุ่งเรือง มีการวางผังเมืองและคูเมืองอย่างเป็นระบบ และสืบทอดวัฒนธรรมประเพณีล้านนาอันทรงคุณค่ามาจนถึงปัจจุบันกว่า 700 ปี",
+                travel: "✈️ <b>เครื่องบิน:</b> มีเที่ยวบินตรงจากกรุงเทพฯ (สุวรรณภูมิ/ดอนเมือง) สู่ท่าอากาศยานเชียงใหม่ทุกวัน ใช้เวลาเดินทางประมาณ 1 ชั่วโมง 10 นาที<br>🚗 <b>รถยนต์ส่วนตัว:</b> ใช้ทางหลวงหมายเลข 1 (พหลโยธิน) มุ่งหน้าสู่ภาคเหนือ แล้วแยกเข้าทางหลวงหมายเลข 11 (สายเอเชีย) ผ่านจังหวัดลำปางเข้าสู่เชียงใหม่ รวมระยะทางประมาณ 696 กิโลเมตร<br>🚂 <b>รถไฟ:</b> มีรถไฟด่วนพิเศษ (CNR) ออกจากสถานีกลางกรุงเทพอภิวัฒน์วิ่งตรงถึงสถานีเชียงใหม่ แนะนำขบวนรถด่วนพิเศษตู้นอนปรับอากาศเที่ยวกลางคืนเพื่อความสะดวกสบาย"
+            },
+            maehongson: {
+                title: "จังหวัดแม่ฮ่องสอน",
+                img: "https://images.unsplash.com/photo-1583161044456-e9101c7a5231?auto=format&fit=crop&q=80&w=800",
+                history: "แม่ฮ่องสอนเดิมเป็นเพียงพื้นที่ป่าดงดิบอันเป็นที่อยู่อาศัยของชาวป่าและสัตว์ป่า ในอดีตเจ้าแก้วเมืองมาได้รับมอบหมายจากเจ้าผู้ครองนครเชียงใหม่ให้มาคล้องช้างป่าเพื่อส่งไปใช้งาน ต่อมาจึงเริ่มมีผู้คนอพยพเข้ามาตั้งถิ่นฐานเพิ่มขึ้น จนกระทั่ง พ.ศ. 2417 จึงได้รับการยกฐานะเป็นเมืองแม่ฮ่องสอน โดยส่วนใหญ่เป็นกลุ่มชาติพันธุ์และชาวไทใหญ่ที่ส่งต่อวิถีชีวิตอันเงียบสงบมาจนถึงปัจจุบัน",
+                travel: "🚗 <b>รถยนต์ส่วนตัว (เส้นทางท้าทายโค้ง):</b> นิยมเริ่มต้นจากจังหวัดเชียงใหม่ สามารถไปได้ 2 ทางหลัก คือ เส้นทางสายใต้ผ่านอำเภอฮอด-แม่สะเรียง (ทางหลวง 108) หรือเส้นทางสายเหนือผ่านแม่แตง-ปาย (ทางหลวง 1095) ซึ่งเป็นเส้นทางยอดฮิตที่ผ่านโค้งธรรมชาติกว่า 1,864 โค้ง<br>🚌 <b>รถโดยสารประจำทาง:</b> มีรถตู้และรถบัสปรับอากาศให้บริการจากสถานีขนส่งเชียงใหม่ (อาเขต) วิ่งสู่ปายและตัวเมืองแม่ฮ่องสอนทุกวัน"
+            },
+            bangkok: {
+                title: "กรุงเทพมหานคร",
+                img: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&q=80&w=800",
+                history: "กรุงเทพมหานคร สถาปนาขึ้นเป็นราชธานีเมื่อวันที่ 21 เมษายน พ.ศ. 2325 โดยพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ 1) แห่งพระบรมราชจักรีวงศ์ ทรงย้ายราชธานีจากฝั่งธนบุรีข้ามมายังฝั่งพระนครเนื่องจากภูมิประเทศเหมาะสมและขยายเมืองได้ง่ายกว่า เดิมทีเป็นเมืองท่าค้าขายเล็กๆ นามว่าบางกอก ปัจจุบันถือเป็นเมืองที่มีชื่อเต็มยาวที่สุดในโลกและเป็นศูนย์กลางความเจริญของประเทศ",
+                travel: "✈️ <b>เครื่องบิน:</b> เป็นศูนย์กลางการบินหลักของประเทศ มีท่าอากาศยานนานาชาติ 2 แห่งคือ ท่าอากาศยานสุวรรณภูมิ และท่าอากาศยานดอนเมือง<br>🚇 <b>การเดินทางภายในเมือง:</b> แนะนำให้ใช้ระบบขนส่งมวลชนระบบราง เช่น รถไฟฟ้า BTS, รถไฟฟ้าใต้ดิน MRT, และแอร์พอร์ตลิงก์ เพื่อหลีกเลี่ยงปัญหาการจราจร รวมถึงสามารถล่องเรือด่วนเจ้าพระยาเพื่อชมวิวทิวทัศน์ริมสองฝั่งน้ำได้"
+            },
+            ayutthaya: {
+                title: "จังหวัดพระนครศรีอยุธยา",
+                img: "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&q=80&w=800",
+                history: "สถาปนาขึ้นเป็นราชธานีในปี พ.ศ. 1893 โดยสมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง) อยุธยาทำหน้าที่เป็นศูนย์กลางของไทยยาวนานถึง 417 ปี ผ่านยุคสมัยอันรุ่งเรืองทางการค้าและการทูตระดับสากล มีพระมหากษัตริย์ปกครองทั้งสิ้น 33 พระองค์ จนกระทั่งเสียกรุงในปี พ.ศ. 2310 ปัจจุบันซากโบราณสถานของอุทยานประวัติศาสตร์ได้รับการขึ้นทะเบียนเป็นมรดกโลกจากองค์การ UNESCO",
+                travel: "🚗 <b>รถยนต์ส่วนตัว:</b> จากกรุงเทพฯ ใช้เวลาเพียง 1 ชั่วโมง ขับไปตามทางหลวงหมายเลข 1 (พหลโยธิน) แล้วแยกเข้าทางหลวงหมายเลข 32 (สายเอเชีย) ขับตรงเข้าเกาะเมืองอยุธยา<br>🚂 <b>รถไฟ:</b> เป็นทางเลือกที่คลาสสิกและประหยัดมาก สามารถขึ้นรถไฟได้ที่สถานีกลางกรุงเทพอภิวัฒน์หรือสถานีดอนเมือง มาลงที่สถานีรถไฟอยุธยา จากนั้นนั่งรถตุ๊กตุ๊กหัวกบเที่ยวรอบเมือง"
+            },
+            phuket: {
+                title: "จังหวัดภูเก็ต",
+                img: "https://images.unsplash.com/photo-1589394815804-964ed9be2eb3?auto=format&fit=crop&q=80&w=800",
+                history: "ภูเก็ตเดิมมีชื่อเรียกในอดีตว่า 'ถลาง' เป็นเกาะขนาดใหญ่และเมืองท่าสำคัญทางชายฝั่งทะเลอันดามันมาตั้งแต่โบราณ ในอดีตภูเก็ตโดดเด่นและร่ำรวยมากจากอุตสาหกรรมการทำเหมืองแร่ดีบุกและการค้าขายกับต่างชาติ ทำให้มีชาวจีนฮกเกี้ยนและชาติตะวันตกเข้ามาตั้งรกราก เกิดเป็นวัฒนธรรมผสมผสานบาบ๋า-ย่าหยา และสถาปัตยกรรมสไตล์ชิโนโปรตุกีสอันเป็นเอกลักษณ์",
+                travel: "✈️ <b>เครื่องบิน:</b> มีเที่ยวบินตรงจากกรุงเทพฯ และจังหวัดหลักๆ บินตรงสู่ท่าอากาศยานนานาชาติภูเก็ตตลอดทั้งวัน ใช้เวลาบินประมาณ 1 ชั่วโมง 20 นาที<br>🚗 <b>รถยนต์ส่วนตัว:</b> ขับไปตามทางหลวงหมายเลข 4 (เพชรเกษม) ผ่านประจวบคีรีขันธ์ ชุมพร เข้าสู่พังงา จากนั้นข้ามสะพานสารสินซึ่งเป็นสะพานเชื่อมระหว่างแผ่นดินใหญ่กับเกาะภูเก็ต"
+            }
+        };
+
+        // ฟังก์ชันอัจฉริยะสำหรับเปลี่ยนข้อมูลป๊อปอัพ (Modal) ตามจังหวัดที่ถูกคลิก
+        function showProvinceDetails(provinceKey) {
+            const data = centralProvinceDatabase[provinceKey];
+            if (data) {
+                // อัปเดตข้อมูลในการ์ดป๊อปอัพ
+                document.getElementById('modalTitle').innerText = data.title;
+                document.getElementById('modalImg').src = data.img;
+                document.getElementById('modalHistory').innerText = data.history;
+                document.getElementById('modalTravel').innerHTML = data.travel;
+                
+                // สั่งเปิดหน้าต่างป๊อปอัพ (Modal)
+                var myModal = new bootstrap.Modal(document.getElementById('provinceModal'));
+                myModal.show();
+            }
+        }
+    </script>
+</body>
+</html>
